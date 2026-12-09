@@ -1196,5 +1196,48 @@
       "status": "indexed-external",
       "note": "Metadata and lean-toolchain read from the GitHub repository. The root package builds the hook (Examples/TransferHook.lean); the 1,542 Solanalib proof declarations are in verification/solanalib, a separate Lake project with path dependencies that this listing's build does not cover. Compiled bytes against source are tested, not proven. Fork of aeyakovenko/lean-svm, rebased onto its main at d27a8bf; no third-party audit."
     }
+  },
+  {
+    "slug": "quantum-passport",
+    "packageName": "QuantumPassport/quantum-passport",
+    "version": "4835e05aabaa9e28988d96905c7fe9f70ed6c082",
+    "tier": "ecosystem",
+    "category": "cryptography",
+    "summary": "Lean 4 proofs for Quantum Passport, a post-quantum key registry on Solana: passport numbers are unique and never change, the latest commit is current, and the commitment binds both public keys unless SHA-256 collides.",
+    "license": "Apache-2.0",
+    "repository": {
+      "url": "https://github.com/QuantumPassport/quantum-passport",
+      "owner": "QuantumPassport",
+      "repo": "quantum-passport",
+      "defaultBranch": "main"
+    },
+    "github": {
+      "stars": 0,
+      "language": "TypeScript",
+      "pushedAt": "2026-12-09T06:40:23Z",
+      "indexedAt": "2026-12-09T00:00:00Z"
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "rootModule": "QuantumPassport",
+      "requiresMathlib": false
+    },
+    "solana": {
+      "programs": [
+        "SPL Memo",
+        "Merkle Trees",
+        "ML-DSA-44",
+        "SLH-DSA"
+      ],
+      "useCase": "Check the rules a memo-based post-quantum key registry on Solana follows, or reuse its numbering and commitment proofs for a registry of your own."
+    },
+    "install": {
+      "cli": "git clone https://github.com/QuantumPassport/quantum-passport.git && cd quantum-passport && git checkout 4835e05aabaa9e28988d96905c7fe9f70ed6c082 && cd lean && lake build",
+      "lakeRequire": "[[require]]\nname = \"QuantumPassport\"\ngit = \"https://github.com/QuantumPassport/quantum-passport\"\nrev = \"4835e05aabaa9e28988d96905c7fe9f70ed6c082\"\nsubDir = \"lean\""
+    },
+    "verification": {
+      "status": "indexed-external",
+      "note": "Metadata and lean-toolchain read from the GitHub repository. The Lean package is in lean/ (Lean 4 core, no Mathlib); the repository's CI builds it and fails on sorry, native_decide or any axiom beyond propext, Quot.sound and Classical.choice. The proofs cover a Lean model of the TypeScript registry, commitment and signature normalization, tied to the code by tests."
+    }
   }
 ]
